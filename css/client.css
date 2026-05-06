@@ -1,0 +1,29 @@
+.brainy-package-details {
+    margin-bottom: 12px;
+}
+
+.brainy-usage-stats {
+    padding: 17px 15px;
+}
+
+.brainy-usage-stats .limit-near {
+    margin: 15px 0 5px;
+    font-size: 0.8em;
+}
+
+.brainy-feature-row {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.brainy-feature-row img {
+    display: block;
+    margin: 0 auto 5px auto;
+}
+
+.btnBrainy {
+    background: #3eb088;
+    color: #FFF;
+    padding: 7px 30px;
+    font-size: 1em;
+}
