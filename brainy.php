@@ -33,16 +33,7 @@ if (function_exists('mysql_safequery') == false)
     }
 }
 
-if (isset($_SESSION['Language']))
-{
-    $language = strtolower($_SESSION['Language']);
-}
-else
-{
-    $q        = mysql_safequery("SELECT language FROM tbladmins WHERE id = ?", array(intval($_SESSION['adminid'])));
-    $row      = mysql_fetch_assoc($q);
-    $language = $_SESSION['Language'] = empty($row['language']) ? strtolower($smarty->_tpl_vars['language']) : strtolower($row['language']);
-}
+$language = 'english';
 
 $maindir         = substr(dirname(__FILE__), 0, strpos(dirname(__FILE__), 'modules' . DS . 'servers'));
 $langfilename    = $maindir . 'modules' . DS . 'servers' . DS . 'brainy' . DS . 'lang' . DS . $language . '.php';
