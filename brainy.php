@@ -426,7 +426,11 @@ function brainy_TerminateAccount(array $params)
         $res=api_send($params["serverusername"], $params["serverpassword"],"hostacc","terminateacc", $params_api, $params["serverhostname"],$params["serveraccesshash"]);//backup config autoins list of install app
         if(!is_array($res)){ $res = ['code' => 999999, 'mess' => is_string($res) ? $res : 'Unknown error']; }
         //102 code -  уже удален
-        if($res["code"]===0 || $res['err']===0 || $res['err']===102 || $res['error']===0){
+        if (
+            in_array($res['code'] ?? null, [0, '0'], true) ||
+            in_array($res['err'] ?? null, [0, '0', 102, '102'], true) ||
+            in_array($res['error'] ?? null, [0, '0', 1001, '1001'], true)
+        ) {
             $success = "success";
         }else{
             if(isset($res["mess"])) {
